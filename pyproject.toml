@@ -1,0 +1,25 @@
+[project]
+name = "ellb"
+version = "0.1.0"
+description = "Batch convert media to audio and transcribe with ElevenLabs."
+license = { text = "MIT" }
+requires-python = ">=3.11"
+dependencies = [
+    "elevenlabs>=1.0.0",
+    "tqdm>=4.66.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+]
+
+[project.scripts]
+ellb = "ellb.entrypoint.ellb:main"
+
+[build-system]
+requires = ["setuptools>=69.0"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]

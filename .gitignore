@@ -1,0 +1,9 @@
+/src/ellb.egg-info/
+/.cursor/
+/.pytest_cache/
+
+__pycache__/
+
+/.envrc
+/.python-version
+
