@@ -29,19 +29,13 @@ def test_run_audio_to_transcripts_writes_txt_and_json(tmp_path, monkeypatch):
     with mock.patch(
             "ellb.batch.audio_to_transcripts.elevenlabs_transcribe.transcribe_audio_filepath",
             return_value=transcription):
-        with mock.patch(
-                "ellb.batch.audio_to_transcripts.media_probe.probe_media_file",
-                return_value={
-                    "mimetype": "audio/mpeg",
-                    "codec": "mp3",
-                    "size": 5,
-                }):
-            batch_audio_to_transcripts.run_audio_to_transcripts(
-                input_directory,
-                output_directory,
-                None,
-                None,
-                None)
+        manifest_filepath = os.path.join(str(tmp_path), "out", "manifest.jsonl")
+        batch_audio_to_transcripts.run_audio_to_transcripts(
+            input_directory,
+            output_directory,
+            None,
+            manifest_filepath,
+            None)
 
     txt_filepath = os.path.join(output_directory, "clip.txt")
     json_filepath = os.path.join(output_directory, "clip.json")
@@ -67,3 +61,22 @@ def test_run_audio_to_transcripts_writes_txt_and_json(tmp_path, monkeypatch):
     assert \
         payload["language_code"] == "en", \
         "transcript json should preserve language_code"
+
+    manifest_handle = open(manifest_filepath, encoding="utf-8")
+
+    try:
+        manifest_lines = manifest_handle.readlines()
+    finally:
+        manifest_handle.close()
+
+    assert \
+        len(manifest_lines) == 1, \
+        "manifest should list one row per input file"
+    manifest_row = json.loads(manifest_lines[0])
+
+    assert \
+        list(manifest_row.keys()) == ["rel_filepath"], \
+        "manifest rows should contain only rel_filepath"
+    assert \
+        manifest_row["rel_filepath"] == "clip.mp3", \
+        "manifest rel_filepath should match the input audio rel path"

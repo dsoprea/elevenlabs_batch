@@ -40,4 +40,4 @@ When `--manifest-input-filepath` is omitted, every **file** under the input dire
 - Optional `--language-code` (ISO-639-1 or ISO-639-3); when omitted, ElevenLabs detects language.
 - Per input: `{stem}.txt` (plain text) and `{stem}.json` (full API payload).
 - Transcript outputs use the same relative path as the input with `.txt` and `.json` extensions.
-- Output manifest rows: `rel_filepath`, `transcript_json_rel_filepath`, `transcript_txt_rel_filepath`, `language_code`, `mimetype`, `codec`, `size` (input file).
+- Output manifest (`--manifest-output-filepath`): one JSONL row per input file, containing only `rel_filepath` (same relative path as the input audio file).

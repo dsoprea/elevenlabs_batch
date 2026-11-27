@@ -63,7 +63,7 @@ def _build_argument_parser():
     audio_to_transcripts_parser.add_argument(
         "--manifest-output-filepath",
         default="",
-        help="Optional JSONL manifest of outputs and input probe metadata.")
+        help="Optional JSONL manifest; each line is {\"rel_filepath\": \"...\"} per output file.")
     audio_to_transcripts_parser.add_argument(
         "--language-code",
         default="",

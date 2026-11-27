@@ -11,7 +11,6 @@ import ellb.elevenlabs.transcribe as elevenlabs_transcribe
 import ellb.manifest.input_list as manifest_input_list
 import ellb.manifest.output_jsonl as manifest_output_jsonl
 import ellb.manifest.rel_path as manifest_rel_path
-import ellb.media.probe as media_probe
 import ellb.utility.json_native as json_native
 
 
@@ -39,17 +38,6 @@ def _extract_transcript_text(transcription_mapping):
 
     try:
         return transcription_mapping["text"]
-    except KeyError:
-        return ""
-
-
-def _extract_language_code(transcription_mapping):
-    """
-    Read detected or requested language code from a transcription mapping.
-    """
-
-    try:
-        return transcription_mapping["language_code"]
     except KeyError:
         return ""
 
@@ -120,15 +108,7 @@ def run_audio_to_transcripts(
         finally:
             json_handle.close()
 
-        probe_row = media_probe.probe_media_file(input_filepath)
-        manifest_rows.append({
-            "rel_filepath": input_rel_filepath,
-            "transcript_json_rel_filepath": json_rel_filepath,
-            "transcript_txt_rel_filepath": txt_rel_filepath,
-            "language_code": _extract_language_code(native_mapping),
-            "mimetype": probe_row["mimetype"],
-            "codec": probe_row["codec"],
-            "size": probe_row["size"]})
+        manifest_rows.append({"rel_filepath": input_rel_filepath})
 
     if manifest_output_filepath is not None and manifest_output_filepath.strip() != "":
         manifest_output_jsonl.write_manifest_jsonl(
